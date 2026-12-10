@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кошумча Online</title>
+<meta name="claude:search" content="Демо-сайт платформы для тоя: гости вносят кошумча по QR-коду, организатор видит список вкладов, а в каталоге можно выбрать тамаду, танцоров, фотографа и зал. Интерактивный прототип лендинга со списком вкладов, маркетплейсом услуг, бюджетом тоя и тарифами, в красно-золотой гамме с орнаментом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: праздничный, тёплый, но деловой — сервис, которому доверяют деньги семьи
+   IDEA: страница ведёт себя как той: вход с QR-стойкой, дастаркон исполнителей, итоговый дептер
+   PICTURE: телефон с QR-кодом мероприятия и живой лентой вкладов на фоне орнамента
+   COLOUR and TYPE: глубокий красный поле, золото акцент, белый; Unbounded заголовки, Manrope текст
+   LAYOUT: шапка, герой-полоса красная, демо кошумча, каталог с фильтрами, бюджет, тарифы, подвал */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f0d);--ink:light-dark(#2a1a16,#f6ece6);--mut:light-dark(#6e625c,#bba9a0);--red:#a8231b;--deep:light-dark(#7a1712,#4a0d0a);--gold:#e0a21b;--card:light-dark(#f8f1ec,#2a1a17);--line:light-dark(#eadbd2,#3d2925);--ok:light-dark(#2f7a52,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}
+h3{font-size:17px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 26px}
+button,input,select{font:inherit}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--gold);color:#2a1a16;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px max(5vw,16px)}
+.logo{font-family:Unbounded;font-weight:700;font-size:18px;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav a{color:#f6e3d6;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--gold)}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(32px,4.6vw,52px)}
+.hero p{color:#fbe3dc;font-size:18px;max-width:50ch;margin:18px 0 26px}
+.orn{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px}
+.facts b{display:block;font-family:Unbounded;font-size:22px;color:var(--gold)}
+.facts span{font-size:14px;color:#fbe3dc}
+.phone{justify-self:center;width:min(320px,100%);background:#1b100e;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.screen{background:#fff;color:#2a1a16;border-radius:28px;padding:18px;min-height:520px;display:flex;flex-direction:column;gap:12px}
+.ev{font-size:13px;color:#6e625c}.ev b{display:block;font-family:Unbounded;font-size:16px;color:#7a1712}
+.qr{background:#f8f1ec;border-radius:18px;padding:14px;display:grid;place-items:center}
+.qr svg{width:150px;height:150px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.tot b{font-family:Unbounded;font-size:22px;color:#a8231b;white-space:nowrap}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feed li{display:flex;justify-content:space-between;gap:8px;background:#f8f1ec;border-radius:12px;padding:8px 12px;font-size:14px;animation:in .5s ease}
+.feed li b{white-space:nowrap;color:#2f7a52}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.feed li{animation:none}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.panel{background:var(--card);border-radius:22px;padding:22px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.rec{font-size:13px;color:var(--ok);font-weight:600}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px;flex-wrap:wrap;gap:8px}
+.sum b{font-family:Unbounded;font-size:28px;color:var(--red);white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Unbounded;font-size:20px}
+.meta{font-size:14px;color:var(--mut)}
+.price{font-weight:700;white-space:nowrap}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card .btn.on{background:var(--ok);color:#fff}
+.budget{background:var(--deep);color:#fff}
+.budget .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bx{background:rgba(255,255,255,.08);border-radius:20px;padding:20px}
+.bx span{font-size:14px;color:#f1d6cc}.bx b{display:block;font-family:Unbounded;font-size:clamp(22px,3vw,30px);color:var(--gold);white-space:nowrap}
+.bar{height:12px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan{border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.plan.hl{background:var(--red);border-color:var(--red);color:#fff}
+.plan b{display:block;font-family:Unbounded;font-size:24px;margin:8px 0;white-space:nowrap}
+.plan ul{padding-left:18px;margin:8px 0 0;font-size:15px}
+footer{background:#1b100e;color:#cdb8ae;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.budget .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{display:none}.plans{grid-template-columns:minmax(0,1fr)}.screen{min-height:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#e0a21b"/><path d="M14 5l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#7a1712"/></svg>Кошумча Online</div>
+  <a href="#koshumcha">Кошумча</a><a href="#market">Исполнители</a><a href="#budget">Бюджет</a><a href="#plans">Тарифы</a>
+  <button class="btn" id="go">Создать той</button>
+</div></nav>
+
+<header class="hero band">
+  <svg class="orn" aria-hidden="true"><defs><pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 8c10 0 16 8 16 16s-8 10-16 4c-8 6-16 4-16-4S30 8 40 8zM40 52c10 0 16 8 16 16s-8 10-16 4c-8 6-16 4-16-4s6-16 16-16zM0 40h12M68 40h12" fill="none" stroke="#fff" stroke-width="3"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>Кошумча по QR и все исполнители для тоя в одном приложении</h1>
+      <p>Гости вносят кошумча из любого банка, вы сразу видите, кто сколько дал. Тамаду, танцоров, фотографа и зал выбираете тут же, с ценами и свободными датами.</p>
+      <div class="row"><a class="btn" href="#koshumcha" style="text-decoration:none;display:inline-grid;place-items:center">Попробовать демо</a><a class="btn ghost" href="#market" style="text-decoration:none;display:inline-grid;place-items:center">Найти тамаду</a></div>
+      <div class="facts"><div><b>5 минут</b><span>создать страницу тоя</span></div><div><b>0 конвертов</b><span>всё считается само</span></div><div><b>Любой банк</b><span>деньги сразу семье</span></div></div>
+    </div>
+    <div class="phone" aria-label="Пример экрана приложения">
+      <div class="screen">
+        <div class="ev"><b>Той Айбека и Айпери</b>20 декабря, 18:00 · Бишкек</div>
+        <div class="qr"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR-код мероприятия"></svg><div class="ev" style="margin-top:6px">Отсканируйте в приложении банка</div></div>
+        <div class="tot"><span>Собрано</span><b id="ptot">0 сом</b></div>
+        <ul class="feed" id="pfeed"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="koshumcha"><div class="wrap">
+  <h2>Попробуйте внести кошумча</h2>
+  <p class="lead">Так это видит гость после сканирования QR. Справа то, что сразу появляется у семьи: электронный дептер с поиском и подсказкой о взаимности.</p>
+  <div class="grid2">
+    <form class="panel" id="f">
+      <h3>Вклад гостя</h3>
+      <label for="nm">Ваше имя</label><input id="nm" required placeholder="Например, Бакыт байке" autocomplete="off">
+      <label for="am">Сумма, сом</label><input id="am" type="number" min="100" step="100" value="3000" required>
+      <label for="wi">Пожелание (необязательно)</label><input id="wi" placeholder="Бактылуу болгула!">
+      <div class="row"><button class="btn" type="submit">Внести кошумча</button><button class="btn ghost" type="button" id="und">Отменить последний</button></div>
+      <p class="note">В настоящем сервисе оплата идёт через приложение банка по QR. Здесь деньги не списываются.</p>
+    </form>
+    <div class="panel">
+      <div class="sum"><h3>Кошумча дептер</h3><b id="tot">0 сом</b></div>
+      <input id="q" placeholder="Поиск по имени" aria-label="Поиск по имени">
+      <table class="stack"><thead><tr><th>Гость</th><th>Пожелание</th><th class="n">Сумма</th></tr></thead><tbody id="tb"></tbody></table>
+      <p class="note" id="cnt"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="market" style="background:var(--card)"><div class="wrap">
+  <h2>Исполнители для тоя</h2>
+  <p class="lead">Выберите категорию, сравните цены и добавьте исполнителя в бюджет тоя. Отзывы на платформе оставляют только семьи, которые реально заказывали услугу.</p>
+  <div class="chips" id="chips"></div>
+  <div class="cards" id="cards"></div>
+  <p class="note">Демо-данные: имена и цены условные, для примера.</p>
+</div></section>
+
+<section class="band budget" id="budget"><div class="wrap">
+  <div class="bx"><span>Выбрано исполнителей</span><b id="bsv">0 сом</b><div class="meta" style="color:#f1d6cc" id="blist">Пока никого</div></div>
+  <div class="bx"><span>Собрано кошумча</span><b id="bko">0 сом</b><div class="bar"><i id="bbar" style="width:0"></i></div><div class="meta" style="color:#f1d6cc;margin-top:8px" id="bpct">Покрывает 0% расходов на исполнителей</div></div>
+  <div class="bx"><span>Итог для семьи</span><b id="bres">0 сом</b><div class="meta" style="color:#f1d6cc" id="bnote">Добавьте исполнителей или вклады</div></div>
+</div></section>
+
+<section class="band" id="plans"><div class="wrap">
+  <h2>Тарифы</h2>
+  <p class="lead">Деньги гостей идут напрямую семье через банк. Платформа берёт плату только за тариф, а с исполнителей комиссию 10% с заказа.</p>
+  <div class="plans">
+    <div class="plan"><h3>Бесплатный</h3><b>0 сом</b><ul><li>до 30 гостей</li><li>онлайн-дептер</li></ul></div>
+    <div class="plan"><h3>Той</h3><b>1 990 сом</b><ul><li>до 200 гостей</li><li>QR-карточки на столы</li><li>напоминания о взаимности</li></ul></div>
+    <div class="plan hl"><h3>Чоң той</h3><b>3 990 сом</b><ul><li>до 500 гостей</li><li>QR-стойки в орнаменте</li><li>приглашения и отчёт</li></ul></div>
+    <div class="plan"><h3>Для залов</h3><b>5 000 сом</b><ul><li>в месяц</li><li>QR на каждом банкете</li><li>бренд зала в приложении</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Кошумча Online · демо-прототип СРС-проекта по дисциплине «Управление проектами», КГТУ, 2026</span>
+  <span>Кыргызча · Русский</span>
+</div></footer>
+
+<script>
+{
+const fmt=n=>n.toLocaleString('ru-RU')+' сом';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// QR picture (demo, not scannable)
+const qr=document.getElementById('qr');let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#2a1a16"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#f8f1ec"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#2a1a16"/>`;
+for(let y=0;y<25;y++)for(let x=0;x<25;x++){const inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&rnd()>.52)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#2a1a16"/>`;}
+qr.innerHTML=r+fin(0,0)+fin(18,0)+fin(0,18)+'<rect x="10" y="10" width="5" height="5" rx="1" fill="#a8231b"/>';
+// phone live feed
+const demo=[['Эже Гүлнара',5000],['Тайке Асан',10000],['Курбу Эмил',2000],['Жээн Айдана',3000],['Коңшу Марат',3000],['Ата Токтогул',20000]];
+const pf=document.getElementById('pfeed'),pt=document.getElementById('ptot');let pi=0,ps=0;
+const tick=()=>{const d=demo[pi%demo.length];ps+=d[1];pt.textContent=fmt(ps);pf.insertAdjacentHTML('afterbegin',`<li><span>${esc(d[0])}</span><b>+${fmt(d[1])}</b></li>`);while(pf.children.length>4)pf.lastElementChild.remove();pi++;};
+tick();tick();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,2600);
+// дептер
+const past={'бакыт':5000,'асан':10000,'гүлнара':3000,'марат':2000};
+let rows=[['Тайке Асан','Бактылуу болгула!',10000],['Эже Гүлнара','Ак жол!',5000],['Курбу Эмил','',2000]];
+const tb=document.getElementById('tb'),q=document.getElementById('q');
+const reci=n=>{const k=Object.keys(past).find(k=>n.toLowerCase().includes(k));return k?`<div class="rec">Взаимность: на вашем тое в 2024 г. вы получили от него ${fmt(past[k])}</div>`:'';};
+const draw=()=>{const f=q.value.trim().toLowerCase();const v=rows.filter(r=>r[0].toLowerCase().includes(f));
+tb.innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r[0])}</b>${reci(r[0])}</td><td>${esc(r[1])||'—'}</td><td class="n">${fmt(r[2])}</td></tr>`).join(''):`<tr><td colspan="3">Никого не нашли</td></tr>`;
+const s=rows.reduce((a,r)=>a+r[2],0);document.getElementById('tot').textContent=fmt(s);document.getElementById('cnt').textContent=`Гостей внесло: ${rows.length}`;bud();};
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim(),a=Math.round(+document.getElementById('am').value);if(!n||!(a>0))return;rows.unshift([n,document.getElementById('wi').value.trim(),a]);e.target.reset();document.getElementById('am').value=3000;draw();});
+document.getElementById('und').addEventListener('click',()=>{rows.shift();draw();});
+q.addEventListener('input',draw);
+// marketplace
+const cats=['Все','Тамада','Танцоры','Артисты','Фото и видео','Декор','Залы'];
+const items=[
+['Тамада','Нурбек Т.','Ведущий на кыргызском и русском, 8 лет опыта',25000,4.9,'#a8231b'],
+['Тамада','Айжан К.','Ведущая свадеб и бешик тоев',18000,4.8,'#c0532f'],
+['Танцоры','Ансамбль «Ак-Куу»','Национальные танцы, 6 человек',20000,4.7,'#7a1712'],
+['Танцоры','Шоу-группа «Ритм»','Современное шоу и выход молодых',15000,4.6,'#b46a1f'],
+['Артисты','Комузчу Элдос','Живая музыка на комузе, 40 минут',12000,4.9,'#3e7c59'],
+['Артисты','Певица Сезим','Эстрадные и народные песни',30000,4.7,'#8a3b5c'],
+['Фото и видео','Студия «Кадр»','Фото и видео, монтаж за 7 дней',35000,4.8,'#2f5f7a'],
+['Декор','«Шырдак декор»','Оформление зала в национальном стиле',22000,4.6,'#a07a12'],
+['Залы','Банкетный зал «Ордо»','до 300 гостей, цена за вечер без меню',60000,4.5,'#5a3a30']];
+let cat='Все';const picked=new Set();
+const chips=document.getElementById('chips'),cards=document.getElementById('cards');
+chips.innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawC();});
+const drawC=()=>{cards.innerHTML=items.map((it,i)=>[it,i]).filter(([it])=>cat==='Все'||it[0]===cat).map(([it,i])=>`<div class="card"><div class="av" style="background:${it[5]}">${esc(it[1][0])}</div><h3>${esc(it[1])}</h3><div class="meta">${esc(it[0])} · ★ ${it[4]}</div><div>${esc(it[2])}</div><div class="price">от ${fmt(it[3])}</div><button class="btn ${picked.has(i)?'on':''}" data-i="${i}">${picked.has(i)?'В бюджете ✓':'Добавить в бюджет'}</button></div>`).join('');};
+cards.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);drawC();bud();});
+// budget
+function bud(){const sv=[...picked].reduce((a,i)=>a+items[i][3],0),ko=rows.reduce((a,r)=>a+r[2],0);
+document.getElementById('bsv').textContent=fmt(sv);document.getElementById('bko').textContent=fmt(ko);
+document.getElementById('blist').textContent=picked.size?[...picked].map(i=>items[i][1]).join(', '):'Пока никого';
+const pct=sv?Math.round(ko/sv*100):0;document.getElementById('bbar').style.width=Math.min(pct,100)+'%';
+document.getElementById('bpct').textContent=sv?`Покрывает ${pct}% расходов на исполнителей`:'Выберите исполнителей выше';
+const res=ko-sv;document.getElementById('bres').textContent=(res<0?'−':'')+fmt(Math.abs(res));
+document.getElementById('bnote').textContent=res>=0?'Кошумча покрывает исполнителей':'Не хватает до оплаты исполнителей';}
+document.getElementById('go').addEventListener('click',()=>document.getElementById('koshumcha').scrollIntoView({behavior:'smooth'}));
+drawC();draw();
+}
+</script>
+</body>
+</html>
