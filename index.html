@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Кошумча Online</title>
-<meta name="claude:search" content="Демо-сайт платформы для общих денег: кошумча на тоях по QR-коду, шерине и чёрная касса с очередью и отметками оплаты, сборы, а также каталог ведущих, артистов, танцоров и залов. Интерактивный прототип лендинга со вкладками, калькулятором очереди, поиском и бюджетом, в светлой гамме с красным и золотым.">
+<meta name="claude:search" content="Демо-сайт на «ты»: платформы для общих денег: кошумча на тоях по QR-коду, шерине и чёрная касса с очередью и отметками оплаты, сборы, а также каталог ведущих, артистов, танцоров и залов. Интерактивный прототип лендинга со вкладками, калькулятором очереди, поиском и бюджетом, в светлой гамме с красным и золотым.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -134,15 +134,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
   <div class="wrap">
     <div>
       <h1>Общие деньги <em>без конвертов</em> и тетрадей</h1>
-      <p>Кошумча на тое, шерине с подругами, чёрная касса на работе или сбор на подарок. Все платят по QR из любого банка, а приложение само ведёт учёт, очередь и напоминания.</p>
+      <p>«Конверт от тайке Асана кто-нибудь видел?» Больше не спросишь. Гости платят по QR из MBank, O!Деньги или Optima, а список, кто сколько дал, собирается сам. Так же для шерине, чёрной кассы и сбора на подарок.</p>
       <div class="tabs" id="htabs" role="group" aria-label="Режим"></div>
-      <div class="row"><a class="btn" href="#koshumcha">Попробовать демо</a><a class="btn alt" href="#market">Найти исполнителей</a></div>
+      <div class="row"><a class="btn" href="#koshumcha">Внести кошумча</a><a class="btn alt" href="#market">Найти тамаду</a></div>
     </div>
     <div class="phone" aria-label="Пример экрана приложения">
       <div class="screen">
         <span class="pill" id="ppill"></span>
         <div class="ev" id="pev"></div>
-        <div class="qr"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR-код"></svg><div class="ev" style="margin-top:6px">Отсканируйте в приложении банка</div></div>
+        <div class="qr"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR-код"></svg><div class="ev" style="margin-top:6px">Сканируй в приложении банка</div></div>
         <div class="tot"><span id="plab">Собрано</span><b id="ptot">0 сом</b></div>
         <ul class="feed" id="pfeed"></ul>
       </div>
@@ -151,23 +151,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 </header>
 
 <section class="band"><div class="wrap">
-  <h2>Четыре режима в одном приложении</h2>
-  <p class="lead">Везде, где мы собираем деньги вместе, нужен честный учёт. Приложение ведёт его само.</p>
+  <h2>Где ещё ты собираешь деньги вместе</h2>
+  <p class="lead">Свадьба брата в субботу, шерине с одногруппницами по пятницам, касса в отделе, подарок куратору на Новый год. Один QR-код на всё.</p>
   <div class="modes" id="modes"></div>
 </div></section>
 
 <section class="band" id="koshumcha" style="background:var(--soft2)"><div class="wrap">
   <h2>Кошумча на тое</h2>
-  <p class="lead">Так это видит гость после сканирования QR. Справа то, что сразу появляется у семьи: дептер с поиском и подсказкой о взаимности.</p>
+  <p class="lead">Ты гость: впиши имя и сумму слева. Справа экран хозяев, твоя строчка появится там сразу. Попробуй написать «Бакыт».</p>
   <div class="grid2">
     <form class="panel" id="f" style="background:var(--bg)">
       <h3>Вклад гостя</h3>
-      <label for="nm">Ваше имя</label><input id="nm" required placeholder="Например, Бакыт байке" autocomplete="off">
+      <label for="nm">Твоё имя</label><input id="nm" required placeholder="Например, Бакыт байке" autocomplete="off">
       <label for="am">Сумма, сом</label><input id="am" type="number" min="100" step="100" value="3000" required>
       <div class="quick" id="qa"></div>
       <label for="wi">Пожелание</label><input id="wi" placeholder="Бактылуу болгула!">
       <div class="row"><button class="btn" type="submit">Внести кошумча</button><button class="btn alt" type="button" id="und">Отменить последний</button></div>
-      <p class="note">В демо деньги не списываются. В сервисе оплата идёт через банк по QR, деньги сразу у семьи.</p>
+      <p class="note">Это демо, деньги не списываются. В приложении перевод идёт через банк и сразу падает на счёт хозяев.</p>
     </form>
     <div class="panel" style="background:var(--bg)">
       <div class="sum"><h3>Кошумча дептер</h3><b id="tot">0 сом</b></div>
@@ -180,7 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 
 <section class="band" id="kassa"><div class="wrap">
   <h2>Шерине и чёрная касса</h2>
-  <p class="lead">Каждый месяц все вносят одинаковую сумму, а забирает её один участник по очереди. Приложение проводит жеребьёвку, отмечает, кто уже заплатил, и напоминает тем, кто забыл.</p>
+  <p class="lead">«Девочки, кто ещё не скинул?» Это сообщение в чате шерине больше писать не надо. Жми «Жеребьёвка», отмечай, кто заплатил, а напоминание должникам отправит приложение.</p>
   <div class="seg" id="kseg" role="group" aria-label="Тип группы"><button type="button" data-k="sh" aria-pressed="true">Шерине</button><button type="button" data-k="kb" aria-pressed="false">Чёрная касса</button></div>
   <div class="grid2">
     <div class="panel">
@@ -195,7 +195,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
     <div class="panel">
       <div class="sum"><h3 id="know"></h3><span class="meta" id="kpaid"></span></div>
       <div class="prog"><i id="kbar"></i></div>
-      <div class="meta">Нажмите на имя, чтобы отметить оплату этого месяца</div>
+      <div class="meta">Нажми на имя, когда человек заплатил</div>
       <div class="pay" id="kpay"></div>
       <h3 style="margin:20px 0 10px">Очередь получателей</h3>
       <ol class="queue" id="kq"></ol>
@@ -205,22 +205,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 
 <section class="band" id="market" style="background:var(--soft)"><div class="wrap">
   <h2>Исполнители и залы</h2>
-  <p class="lead">Выберите категорию, проверьте, свободен ли исполнитель на вашу дату, и добавьте его в бюджет тоя.</p>
+  <p class="lead">Поставь дату тоя и число гостей. Занятые на этот день отпадут сами, а зал пересчитается на твоих гостей.</p>
   <div class="tools"><input id="ms" placeholder="Поиск: имя или название" aria-label="Поиск исполнителей"><label for="md" style="margin:0">Дата тоя</label><input id="md" type="date" style="max-width:190px"><label for="mg" style="margin:0">Гостей</label><input id="mg" type="number" min="10" step="10" value="200" style="max-width:110px"></div>
   <div class="tools" id="chips" role="group" aria-label="Категории"></div>
   <div class="cards" id="cards"></div>
-  <p class="note">Для примера взяты известные исполнители и заведения Бишкека. Они не связаны с проектом, свободные даты в демо условные. Цены залов по данным Kaktus.media.</p>
+  <p class="note">Исполнители и заведения Бишкека стоят здесь для примера и с проектом не связаны. Свободные даты в демо выдуманы. Цены залов взяты из Kaktus.media.</p>
 </div></section>
 
 <section class="band budget" id="budget"><div class="wrap">
   <div class="bx"><span>Выбрано исполнителей</span><b id="bsv">0 сом</b><div class="meta" id="blist">Пока никого</div></div>
   <div class="bx"><span>Собрано кошумча</span><b id="bko">0 сом</b><div class="bar"><i id="bbar" style="width:0"></i></div><div class="meta" style="margin-top:8px" id="bpct"></div></div>
-  <div class="bx"><span>До тоя</span><b id="bres">—</b><div class="meta" id="bnote">Выберите дату в каталоге</div></div>
+  <div class="bx"><span>До тоя</span><b id="bres">?</b><div class="meta" id="bnote">Поставь дату в каталоге выше</div></div>
 </div></section>
 
 <section class="band" id="plans"><div class="wrap">
   <h2>Тарифы</h2>
-  <p class="lead">Деньги участников идут напрямую получателю через банк. Платформа берёт плату только за тариф, а с исполнителей комиссию 10% с заказа.</p>
+  <p class="lead">Твои деньги мы не держим ни минуты: перевод идёт через банк прямо получателю. Платишь только за тариф. Исполнитель отдаёт нам 10% с заказа.</p>
   <div class="plans">
     <div class="plan"><h3>Бесплатный</h3><b>0 сом</b><ul><li>той до 30 гостей</li><li>шерине и касса до 6 человек</li></ul></div>
     <div class="plan"><h3>Той</h3><b>1 990 сом</b><ul><li>до 200 гостей</li><li>QR-карточки на столы</li><li>напоминания о взаимности</li></ul></div>
@@ -246,10 +246,10 @@ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#22140f"/><
 for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!f&&rnd()>.52)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#22140f"/>`;}
 $('qr').innerHTML=r+fin(0,0)+fin(18,0)+fin(0,18)+'<rect x="10" y="10" width="5" height="5" rx="1.2" fill="#e2412d"/>';
 const M=[
-{k:'toy',t:'Той',pill:'Той · кошумча',ev:'<b>Той Айбека и Айпери</b>20 декабря, 18:00 · Бишкек',lab:'Собрано',c:'#e2412d',d:'QR у входа, гости вносят кошумча, у семьи готовый дептер и напоминание о взаимности.',feed:[['Эже Гүлнара',5000],['Тайке Асан',10000],['Курбу Эмил',2000],['Жээн Айдана',3000],['Ата Токтогул',20000]]},
-{k:'sh',t:'Шерине',pill:'Шерине · декабрь',ev:'<b>Шерине «Кыздар»</b>8 участниц · по 5 000 сом',lab:'В этом месяце',c:'#f2b42a',d:'Встречи по очереди у каждой участницы, взносы и очередь хозяйки в одном месте.',feed:[['Айгерим',5000],['Нургиза',5000],['Бермет',5000],['Чолпон',5000],['Асел',5000]]},
-{k:'kb',t:'Чёрная касса',pill:'Касса · месяц 3 из 10',ev:'<b>Касса отдела продаж</b>10 человек · по 10 000 сом',lab:'Касса месяца',c:'#5e120d',d:'Ежемесячные взносы коллег, жеребьёвка очереди и напоминания в день зарплаты.',feed:[['Улан',10000],['Динара',10000],['Самат',10000],['Жибек',10000],['Талант',10000]]},
-{k:'sb',t:'Сбор',pill:'Сбор · подарок',ev:'<b>Подарок преподавателю</b>Группа БИ(б)-1-25 · цель 15 000 сом',lab:'Собрано',c:'#1f8a5b',d:'Сбор на подарок, помощь или поездку: цель, прогресс и список, кто уже внёс.',feed:[['Ислам',1000],['Айдай',1000],['Нурсултан',500],['Мээрим',1000],['Эрлан',500]]}];
+{k:'toy',t:'Той',pill:'Той · кошумча',ev:'<b>Той Айбека и Айпери</b>20 декабря, 18:00 · Бишкек',lab:'Собрано',c:'#e2412d',d:'QR у входа. Утром у тебя список гостей с суммами, а через год подсказка, кому сколько вернуть.',feed:[['Эже Гүлнара',5000],['Тайке Асан',10000],['Курбу Эмил',2000],['Жээн Айдана',3000],['Ата Токтогул',20000]]},
+{k:'sh',t:'Шерине',pill:'Шерине · декабрь',ev:'<b>Шерине «Кыздар»</b>8 участниц · по 5 000 сом',lab:'В этом месяце',c:'#f2b42a',d:'Встречи по очереди у каждой. Кто следующая хозяйка и кто не скинул, видно всем.',feed:[['Айгерим',5000],['Нургиза',5000],['Бермет',5000],['Чолпон',5000],['Асел',5000]]},
+{k:'kb',t:'Чёрная касса',pill:'Касса · месяц 3 из 10',ev:'<b>Касса отдела продаж</b>10 человек · по 10 000 сом',lab:'Касса месяца',c:'#5e120d',d:'Взносы коллег в день зарплаты. Очередь по жеребьёвке, без «я же первый просил».',feed:[['Улан',10000],['Динара',10000],['Самат',10000],['Жибек',10000],['Талант',10000]]},
+{k:'sb',t:'Сбор',pill:'Сбор · подарок',ev:'<b>Подарок преподавателю</b>Группа БИ(б)-1-25 · цель 15 000 сом',lab:'Собрано',c:'#1f8a5b',d:'Подарок, помощь, поездка. Видно цель, сколько собрали и кто ещё молчит.',feed:[['Ислам',1000],['Айдай',1000],['Нурсултан',500],['Мээрим',1000],['Эрлан',500]]}];
 const svg={toy:'<path d="M5 18h14v3H5zM7 9h10v9H7zM12 3l3 6H9z" fill="#fff"/>',sh:'<circle cx="8" cy="9" r="3" fill="#fff"/><circle cx="16" cy="9" r="3" fill="#fff"/><path d="M3 20c0-4 3-6 5-6s5 2 5 6zM11 20c0-4 3-6 5-6s5 2 5 6z" fill="#fff"/>',kb:'<rect x="3" y="6" width="18" height="13" rx="3" fill="#fff"/><circle cx="12" cy="12.5" r="3" fill="#5e120d"/>',sb:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#fff"/>'};
 $('modes').innerHTML=M.map(m=>`<div class="mode"><div class="ic" style="background:${m.c}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${svg[m.k]}</svg></div><h3>${m.t}</h3><p>${m.d}</p></div>`).join('');
 $('htabs').innerHTML=M.map((m,i)=>`<button type="button" class="tab" data-i="${i}" aria-pressed="${i===0}">${m.t}</button>`).join('');
@@ -263,10 +263,10 @@ const past={'бакыт':5000,'асан':10000,'гүлнара':3000,'марат
 let seq=3,rows=[[1,'Курбу Эмил','',2000],[2,'Эже Гүлнара','Ак жол!',5000],[3,'Тайке Асан','Бактылуу болгула!',10000]];
 $('qa').innerHTML=[1000,2000,3000,5000,10000,20000].map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===3000}">${v.toLocaleString('ru-RU')}</button>`).join('');
 $('qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('am').value=b.dataset.v;$('qa').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
-const reci=n=>{const k=Object.keys(past).find(k=>n.toLowerCase().includes(k));return k?`<div class="rec">Взаимность: на вашем тое в 2024 г. от него было ${fmt(past[k])}</div>`:'';};
+const reci=n=>{const k=Object.keys(past).find(k=>n.toLowerCase().includes(k));return k?`<div class="rec">Взаимность: в 2024 г. на твоём тое он дал ${fmt(past[k])}</div>`:'';};
 const draw=()=>{const f=$('q').value.trim().toLowerCase(),s=$('srt').value;let v=rows.filter(r=>r[1].toLowerCase().includes(f));
 v.sort((a,b)=>s==='a'?b[3]-a[3]:s==='n'?a[1].localeCompare(b[1],'ru'):b[0]-a[0]);
-$('tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r[1])}</b>${reci(r[1])}</td><td>${esc(r[2])||'—'}</td><td class="n">${fmt(r[3])}</td></tr>`).join(''):`<tr><td colspan="3">Никого не нашли</td></tr>`;
+$('tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r[1])}</b>${reci(r[1])}</td><td>${esc(r[2])||''}</td><td class="n">${fmt(r[3])}</td></tr>`).join(''):`<tr><td colspan="3">Никого не нашли</td></tr>`;
 $('tot').textContent=fmt(rows.reduce((a,r)=>a+r[3],0));$('cnt').textContent=`Гостей внесло: ${rows.length}`;bud();};
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),a=Math.round(+$('am').value);if(!n||!(a>0))return;rows.push([++seq,n,$('wi').value.trim(),a]);$('nm').value='';$('wi').value='';draw();toast(`Рахмат! ${fmt(a)} от ${n} записано`);});
 $('und').addEventListener('click',()=>{if(!rows.length)return;rows.sort((a,b)=>a[0]-b[0]);rows.pop();draw();});
@@ -312,7 +312,7 @@ $('ms').addEventListener('input',drawC);$('md').addEventListener('change',()=>{d
 function bud(){const sv=[...picked].reduce((a,i)=>a+cost(items[i]),0),ko=rows.reduce((a,r)=>a+r[3],0),q=[...picked].filter(i=>!items[i][3]).length;
 $('bsv').textContent=fmt(sv);$('blist').textContent=picked.size?[...picked].map(i=>items[i][1]).join(', ')+(q?` · цена по запросу: ${q}`:''):'Пока никого';
 $('bko').textContent=fmt(ko);const pct=sv?Math.round(ko/sv*100):0;$('bbar').style.width=Math.min(pct,100)+'%';
-$('bpct').textContent=sv?`Покрывает ${pct}% известных расходов`:'Добавьте зал или исполнителя с ценой';
+$('bpct').textContent=sv?`Покрывает ${pct}% известных расходов`:'Добавь зал или исполнителя с ценой';
 const d=$('md').value;if(d){const [y,m,dd]=d.split('-').map(Number);const t=new Date(y,m-1,dd),n=new Date();n.setHours(0,0,0,0);const days=Math.round((t-n)/864e5);
 $('bres').textContent=days>=0?`${days} дн.`:'прошёл';$('bnote').textContent=`Той ${String(dd).padStart(2,'0')}.${String(m).padStart(2,'0')}.${y}`;}}
 drawC();draw();
