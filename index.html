@@ -6,19 +6,19 @@
 <title>Кошумча Online</title>
 <meta name="claude:search" content="Демо-сайт на «ты»: платформы для общих денег: кошумча на тоях по QR-коду, шерине и чёрная касса с очередью и отметками оплаты, сборы, а также каталог ведущих, артистов, танцоров и залов. Интерактивный прототип лендинга со вкладками, калькулятором очереди, поиском и бюджетом, в светлой гамме с красным и золотым.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: праздничный, но деловой; как хороший кыргызский бренд, а не банк
    IDEA: шырдак: войлочный ковёр из контрастных половин, красное и бирюзовое, с рогами кочкор мүйүз
    PICTURE: красная полоса героя с крупным орнаментом и телефоном, орнамент повторяется углами в карточках
-   COLOUR and TYPE: белый, красный шырдака #c8221a, бирюза #0e8c86, золото #f0b323 акцент; Golos Text везде
+   COLOUR and TYPE: белый, красный шырдака #c8221a, бирюза #0e8c86, золото #f0b323 акцент; Arimo (= Arial) заголовки, Carlito (= Calibri) текст, как в презентации
    LAYOUT: герой во всю ширину, полосы белая/бирюзовая/красная чередуются, карточки с орнаментальным углом */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121414);--ink:light-dark(#1f1714,#f2ece8);--mut:light-dark(#625a56,#b3aaa5);--red:#c8221a;--tq:#0e8c86;--tqs:light-dark(#e3f3f1,#13302e);--gold:#f0b323;--deep:light-dark(#8e130d,#5a0c08);--soft:light-dark(#fdf0ec,#2a1714);--soft2:light-dark(#f4f6f5,#1b1f1f);--line:light-dark(#e6e1dd,#33302e);--ok:light-dark(#0e8c86,#4fd1c5)}
 :root{--orn:url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="%23c8221a" stroke-width="10" stroke-linecap="round"><path d="M100 100 L100 30 M100 100 L100 170 M100 100 L30 100 M100 100 L170 100"/><path d="M100 30 C100 10 130 8 135 28 C140 46 118 52 112 40"/><path d="M100 30 C100 10 70 8 65 28 C60 46 82 52 88 40"/><path d="M100 170 C100 190 130 192 135 172 C140 154 118 148 112 160"/><path d="M100 170 C100 190 70 192 65 172 C60 154 82 148 88 160"/><path d="M30 100 C10 100 8 70 28 65 C46 60 52 82 40 88"/><path d="M30 100 C10 100 8 130 28 135 C46 140 52 118 40 112"/><path d="M170 100 C190 100 192 70 172 65 C154 60 148 82 160 88"/><path d="M170 100 C190 100 192 130 172 135 C154 140 148 118 160 112"/></g><rect x="84" y="84" width="32" height="32" transform="rotate(45 100 100)" fill="%23c8221a"/></svg>')}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Golos Text",system-ui,sans-serif;font-weight:800;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Carlito,Calibri,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Arimo,Arial,system-ui,sans-serif;font-weight:700;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}h3{font-size:18px;font-weight:700}
 .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
@@ -32,7 +32,7 @@ button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px max(5vw,16px)}
-.logo{font-weight:800;font-size:19px;margin-right:auto;display:flex;gap:10px;align-items:center}
+.logo{font-family:Arimo,Arial,sans-serif;font-weight:700;font-size:19px;margin-right:auto;display:flex;gap:10px;align-items:center}
 nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}nav a:not(.btn):hover{color:var(--red)}
 .hero{position:relative;overflow:hidden;background:var(--red);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
@@ -50,7 +50,7 @@ nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600;font-size:
 .qr{background:#f4f6f5;border-radius:20px;padding:14px;display:grid;place-items:center}
 .qr svg{width:140px;height:140px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
-.tot b{font-size:24px;font-weight:800;color:#c8221a;white-space:nowrap}
+.tot b{font-family:Arimo,Arial,sans-serif;font-size:24px;font-weight:700;color:#c8221a;white-space:nowrap}
 .feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .feed li{display:flex;justify-content:space-between;gap:8px;background:#f4f6f5;border-radius:12px;padding:8px 12px;font-size:14px;animation:in .5s ease}
 .feed li b{white-space:nowrap;color:#0e8c86}.feed li i{font-style:normal;color:#625a56}
@@ -77,7 +77,7 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 td.n,th.n{text-align:right;white-space:nowrap}
 .rec{font-size:13px;color:var(--ok);font-weight:700}
 .sum{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;flex-wrap:wrap;gap:8px}
-.sum b{font-size:30px;font-weight:800;color:var(--red);white-space:nowrap}
+.sum b{font-family:Arimo,Arial,sans-serif;font-size:30px;font-weight:700;color:var(--red);white-space:nowrap}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
 .seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:4px;margin-bottom:18px;border:1.5px solid var(--line)}
 .seg button{min-height:40px;padding:6px 18px;border-radius:999px;border:0;background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
@@ -108,13 +108,13 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .budget{background:var(--red);color:#fff;position:relative;overflow:hidden}
 .budget .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .bx{background:rgba(0,0,0,.14);border-radius:24px;padding:22px}
-.bx span{font-size:14px;color:#ffe2dc}.bx b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;color:#fff;white-space:nowrap}
+.bx span{font-size:14px;color:#ffe2dc}.bx b{display:block;font-family:Arimo,Arial,sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;color:#fff;white-space:nowrap}
 .bx .meta{color:#ffe2dc}
 .bar{height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .plan{border:1.5px solid var(--line);border-radius:24px;padding:22px;background:var(--bg)}
 .plan.hl{background:var(--tq);border-color:var(--tq);color:#fff}
-.plan b{display:block;font-size:26px;font-weight:800;margin:8px 0;white-space:nowrap}
+.plan b{display:block;font-family:Arimo,Arial,sans-serif;font-size:26px;font-weight:700;margin:8px 0;white-space:nowrap}
 .plan ul{padding-left:18px;margin:8px 0 0;font-size:15px}
 footer{background:#1f1714;color:#cfc5c0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
